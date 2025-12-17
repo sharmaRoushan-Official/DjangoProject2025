@@ -1,0 +1,91 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice DTL</title>
+    <style>
+        body {
+            margin: auto;
+            padding: 50px;
+        }
+
+        h1 {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-size: 35px;
+            color: red;
+
+        }
+
+        #div1 {
+            background-color: bisque;
+            align-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <form action="" method="post">
+        {% csrf_token %}
+        <div id="div1">
+            <h1>1. Print numbers from 1 to 20.</h1>
+        </div>
+
+        <hr />
+        <ul>
+            {% for i in numbers %}
+            <li>{{i}}</li>
+            {% endfor %}
+        </ul>
+
+    </form> -->
+
+    <!-- <form action="" method="post">
+        {% csrf_token %}
+        <div>
+            <h1>>> 2. Mulitplication Table of 19.</h1>
+            <label for="">Enter Your value here: </label>
+            <input type="text" name="number" id="" value="{{num}}">
+        </div>
+        <div>
+            <button name="btn1">Enter</button>
+        </div>
+
+        <div>
+            <h2>Multiplication Table of {{num}}</h2>
+            {% for j,result in table %}
+            <ul>
+                <li>{{num}} X {{j}} = {{result}}</li>
+            </ul>
+            {% endfor %}
+        </div> -->
+
+
+    <!-- </form> -->
+    <form method="post">
+        {% csrf_token %}
+        
+        <div>
+            <h1>>> 4. First 10 Even Numbers.</h1>
+        </div>
+        <hr>
+        <div>
+            <label for="">Enter Last range: </label>
+            <input type="text" name="box1" value="{{number}}">
+        </div>
+        <div>
+            <button name="btnSubmit">Submit</button>
+        </div>
+        <div>
+            <h1>First 10 Even Numbers from 1 to {{number}} is:</h1>
+            <hr>
+            {% for i in evenNumber %}
+            <ul>
+                <li>{{i}}</li>
+            </ul>
+            {% endfor %}
+        </div>
+    </form>
+</body>
+
+</html>

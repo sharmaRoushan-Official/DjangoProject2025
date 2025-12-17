@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomePage</title>
+    <style>
+        body{
+            background-color: cyan;
+        }
+        h1{
+            text-align: center;
+        }
+        hr{
+            /* width: 50%; */
+            border: dashed;
+        }
+    </style>
+</head>
+<body>
+    <h1>***WELCOME TO LMS DASHBOARDS***</h1>
+    <hr/>
+    <table border="2px solid black" align="center">
+        <tr>
+            <th>PAGE NAME</th>
+            <th>REFERENCES</th>
+        </tr>
+        <tr>
+            <th>USER NAME</th>
+            <th>{{user}}</th>
+        </tr>
+        <tr>
+            <th>HOME</th>
+            <th><a href="{% url 'home' %}">Home</a></th>
+        </tr>
+        <tr>
+            <th>REGISTER</th>
+            <th><a href="{% url 'register' %}">Register</a></th>
+        </tr>
+        <tr>
+            <th>LOGIN</th>
+            <th><a href="{% url 'login' %}">Login</a></th>
+        </tr>
+        
+        <tr>
+            <th>SECURE-1</th>
+            <th><a href="{% url 'secure1' %}">secure1</a></th>
+        </tr>
+        <tr>
+            <th>SECURE-2</th>
+            <th><a href="{% url 'secure2' %}">secure2</a></th>
+        </tr>
+        <tr>
+            <th>UNSECURE-1</th>
+            <th><a href="{% url 'unsecure1' %}">unsecure1</a></th>
+        </tr>
+        <tr>
+            <th>UNSECURE-2</th>
+            <th><a href="{% url 'unsecure2' %}">unsecure2</a></th>
+        </tr>
+        <tr>
+            <th>LOGOUT</th>
+            <th><a href="{% url 'logout' %}">Logout</a></th>
+        </tr>
+        
+
+    </table>
+</body>
+</html>

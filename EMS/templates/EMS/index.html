@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django DTL</title>
+    <style>
+        body{
+            background-color: #f3cfab;
+        }
+        table,
+        th,
+        td {
+            margin: auto;
+            padding: 10px;
+            border: 2px solid;
+        }
+
+        th {
+            height: 70px;
+            background-color: #04AA6D;
+            color: rgb(247, 227, 148);
+        }
+
+        tr:nth-child(even) {
+            background-color: #eb8571;
+        }
+
+        label {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 30px;
+        }
+
+        input[type=text] {
+            border: 2px solid red;
+            border-radius: 8px;
+            width: 25%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box
+        }
+
+        button {
+            background-color: #f65823eb;
+            /* Green */
+            border-radius: 12px;
+            color: white;
+            padding: 10px 30px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 20px;
+
+        }
+    </style>
+</head>
+
+<body align="center">
+    <!-- <h1>1.Write a program to check number is equal to 100 or not.</h1>
+    {{a}} -->
+    <!-- DTL condition -->
+    <!-- {% if a == 100  %}
+    <h1>{{a}} is equal to 100 </h1>
+    {% else %}
+    <h1>{{a}} is not equal to 100</h1>
+    {% endif %} -->
+    <!-- <hr> -->
+    <!-- <h2>2.Write to check smalles into two numbers.</h2>
+    <!-- {{a}}|{{b}} -->
+    <!-- {% if a <= b %}
+    <h1>{{a}} is smaller than {{b}} </h1>
+    {% else %}
+    <h1>{{b}} is smaller than {{a}}</h1>
+    {% endif %} --> -->
+    <!-- <hr> -->
+
+    <!-- <h2>2. Write to display the **largest of three numbers** using { if }, { elif },{ else }.</h2>
+
+    {% if a > b and a > c %}
+    <h1>{{a}} is greater than {{b}} and {{c}}</h1>
+    {% elif b > a or b > c %}
+    <h1>{{b}} is greater than {{a}} and {{c}}</h1>
+    {% else %}
+    <h1>{{c}} is greater than {{a}} and {{c}}</h1>
+    {% endif %}
+    <hr/> -->
+    <!-- <h1>3. Write a DTL condition to check if a given number is **even or odd**.</h1> -->
+
+
+    <!-- 4. Write a DTL snippet to check if a given number is **positive, negative, or zero**. -->
+
+
+    <!-- 5. Write to check whether a given **string contains the word "Django"**. -->
+
+    <!-- {% if "Django" in text %}
+    <h1>{{text}}: This string contains the Word Django.</h1>
+    {% else %}
+    <h1>{{text}}: This string not contains the word Django</h1>
+    {% endif %}
+    <hr> -->
+
+    <!-- 6. Write to check if a list `students` is **empty or not** -->
+
+    <!-- <hr/>
+    {% if student %}
+    <h1>{{student}} is not empty </h1>
+    <ul>
+        {% for i in student %}
+        <li>{{i}}</li>
+        {% endfor %}
+    </ul>
+
+    {% else %}
+    <h1>{{student}} list is empty</h1>
+    {% endif %} -->
+
+    <!-- <hr/> -->
+    <!-- <h1>4. wap to find number is absolute or not </h1>
+    {% if a > 0 %}
+    <h1>{{a}} is absolute Number.</h1>
+    {% else %}
+    <h1>{{a}} is Not absolute number.</h1>
+    {% endif %} -->
+
+    <!-- <hr/>
+    <h1>5. Find the greates in Three Numbers.</h1>
+    {% if a > b and a > c %}
+    <h1>{{a}} is greater than {{b}} and {{c}}</h1>
+    {% elif b > a and b > c %}
+    <h1>{{b}} is greter than {{a}} and {{c}}</h1>
+    {% else %}
+    <h1>{{c}} is greter than {{a}} and {{b}}</h1>
+    {% endif %} -->
+    <hr>
+    <h1 align="center">SHOW EMPLOYEE RECORDS</h1>
+    <hr>
+    <form action="" method="post">
+        {% csrf_token %}
+        <label for="">Enter Number of Employee You Want:</label>
+        <input type="text" name="txtNo" value="{{empNo}}">
+        <button>Show Employee</button>
+        <hr/><br/>
+        <!-- {{employees}} -->
+        <table align="center">
+            <tr>
+                <th>S.NO</th>
+                <th>NAME</th>
+                <th>AGE</th>
+                <th>ADDRESS</th>
+                <th>MOBILE NO.</th>
+                <th>POST</th>
+                <th>SALARY</th>
+            </tr>
+
+            {% for emp in employees %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{emp.name}}</td>
+                <td>{{emp.age}}</td>
+                <td>{{emp.address}}</td>
+                <td>{{emp.mobileNo}}</td>
+                <td>{{emp.post}}</td>
+                <td>{{emp.salary}}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    </form>
+
+</body>
+
+</html>

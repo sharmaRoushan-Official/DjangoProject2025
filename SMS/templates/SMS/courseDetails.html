@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateY(-20px) scale(1.05);
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-card {
+            background: #ffffff;
+            padding: 50px 60px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(252, 182, 159, 0.3);
+            animation: slideIn 0.6s ease-out;
+            margin-bottom: 30px;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header-icon {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header-icon span {
+            font-size: 60px;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        label {
+            color: #555;
+            font-weight: 600;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+        }
+
+        .label-icon {
+            font-size: 22px;
+            margin-right: 8px;
+        }
+
+        select {
+            flex: 1;
+            min-width: 250px;
+            padding: 16px 20px;
+            border: 2px solid #ffe4e1;
+            border-radius: 15px;
+            font-size: 16px;
+            color: #555;
+            background-color: #fff9f8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath fill='%23ff9a9e' d='M7 10L2 5h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            padding-right: 45px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        select:hover {
+            border-color: #ffb6b9;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(255, 154, 158, 0.1);
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #ff9a9e;
+            background-color: #fff;
+            box-shadow: 0 0 0 4px rgba(255, 154, 158, 0.1);
+        }
+
+        button {
+            padding: 16px 35px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 154, 158, 0.3);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(255, 154, 158, 0.4);
+            background: linear-gradient(135deg, #fecfef 0%, #ff9a9e 100%);
+        }
+
+        button:active {
+            transform: translateY(-1px);
+        }
+
+        .decorative-line {
+            height: 3px;
+            background: linear-gradient(90deg, #ff9a9e 0%, #fecfef 50%, #ff9a9e 100%);
+            border-radius: 2px;
+            margin: 35px 0;
+            opacity: 0.3;
+        }
+
+        /* Student Table Styles */
+        .table-card {
+            background: #ffffff;
+            padding: 45px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(252, 182, 159, 0.3);
+            animation: fadeIn 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .table-header {
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .table-title {
+            font-size: 26px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .course-name-highlight {
+            color: #ff9a9e;
+            font-weight: 800;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        thead th {
+            padding: 20px 20px;
+            text-align: left;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        thead th:first-child {
+            border-top-left-radius: 15px;
+            text-align: center;
+            width: 100px;
+        }
+
+        thead th:last-child {
+            border-top-right-radius: 15px;
+        }
+
+        tbody tr {
+            transition: all 0.3s ease;
+            border-bottom: 1px solid #ffe4e1;
+        }
+
+        tbody tr:hover {
+            background: linear-gradient(to right, #fff9f8, #ffffff);
+            transform: scale(1.01);
+            box-shadow: 0 4px 12px rgba(255, 154, 158, 0.1);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody td {
+            padding: 20px 20px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        tbody td:first-child {
+            text-align: center;
+            font-weight: 700;
+            color: #ff9a9e;
+            font-size: 16px;
+        }
+
+        .student-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .mobile-number {
+            color: #666;
+            font-family: 'Courier New', monospace;
+        }
+
+        .course-badge {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ff6b6b;
+            display: inline-block;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .no-data-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .no-data-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .form-card {
+                padding: 35px 25px;
+            }
+
+            .table-card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .header-icon span {
+                font-size: 50px;
+            }
+
+            .form-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            select {
+                min-width: 100%;
+            }
+
+            button {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .table-title {
+                font-size: 20px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+
+            thead th,
+            tbody td {
+                padding: 15px 10px;
+            }
+
+            .course-badge {
+                font-size: 11px;
+                padding: 5px 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <form method="post">
+            {% csrf_token %}
+
+            <!-- Form Card -->
+            <div class="form-card">
+                <div class="header-icon">
+                    <span>📚</span>
+                </div>
+
+                <h1>Course Wise Students Details</h1>
+
+                <div class="decorative-line"></div>
+
+                <div class="form-group">
+                    <label for="course-select">
+                        <span class="label-icon">🎓</span>
+                        Course Name:
+                    </label>
+                    <select name="txtcid" id="course-select">
+                        {% for course in AllCourse %}
+                        {% if cid == course.id %}
+                        <option value="{{course.id}}" selected>{{course.name}}</option>
+                        {% else %}
+                        <option value="{{course.id}}">{{course.name}}</option>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                    <button type="submit">
+                        🔍 Get Student Details
+                    </button>
+                </div>
+            </div>
+
+            <!-- Student Table Card -->
+            <!-- Student Table Card -->
+            {% if cname %}
+            <div class="table-card">
+                <div class="table-header">
+                    <div class="table-title">
+                        👥 We Have Following Students of <span class="course-name-highlight">{{cname}}</span> Given
+                        Below:
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sr. No</th>
+                                <th>Student Name</th>
+                                <th>Mobile No.</th>
+                                <th>Course Name</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stu in student %}
+                            <tr>
+                                <td>{{forloop.counter}}</td>
+                                <td class="student-name">{{stu.name}}</td>
+                                <td class="mobile-number">{{stu.mobileno}}</td>
+                                <td>
+                                    <span class="course-badge">{{cname}}</span>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="no-data">
+                                    <div class="no-data-icon">📭</div>
+                                    <div class="no-data-text">No Student Enrolled in this Course.</div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Static Files</title>
+    <!-- <link rel="stylesheet" href="http://127.0.0.1:8000/static/SMS/css/pawan.css/"> -->
+    <link rel="stylesheet" href="{% static 'SMS/css/pawan.css/' %}">
+</head>
+<body>
+    <h1>***Example of STATIC FILES IN DJANGO***</h1>
+    <hr>
+    <!-- <img src="http://127.0.0.1:8000/static/SMS/images/007.webp/" alt="" height="300px"> -->
+    <img src="{% static 'SMS/images/007.webp/' %}" height="300px">
+    <!-- <img src="http://127.0.0.1:8000/static/SMS/images/007.webp/" alt="" height="300px"> -->
+    <!-- <img src="http://127.0.0.1:8000/static/SMS/images/Forecourt.jpg/" alt="Forecourt" height="300px"> -->
+    <img src="{% static 'SMS/images/Forecourt.jpg/'%}" alt="Forecourt" height="300px">
+    <!-- <img src="http://127.0.0.1:8000/static/SMS/images/iStock.webp/" alt="" height="300px"> -->
+    <img src="{% static 'SMS/images/iStock.webp/' %}" alt="" height="300px">
+    <!-- <img src="http://127.0.0.1:8000/static/SMS/images/redfort.jpg/" alt="" height="300px"> -->
+    <img src="{% static 'SMS/images/redfort.jpg/' %}" alt="" height="300px">
+    <br/>
+    <hr/>
+    <button onclick="welcome();">ClickMe</button>
+</body>
+<script src="../../static/SMS/js/ram.js"></script>
+
+</html>

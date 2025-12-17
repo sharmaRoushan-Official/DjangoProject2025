@@ -1,0 +1,12 @@
+body{
+    background-color: blue;
+}
+h1{
+    color: white;
+    font-size: 45px;
+    text-align: center;
+    text-decoration: underline;
+}
+hr{
+    color: white;
+}

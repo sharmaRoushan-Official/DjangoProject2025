@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        body {
+            background-color: aqua;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <form method="get">
+        {% csrf_token %}
+        <h1>**WELCOME TO CALCULATOR PROGRAM**</h1>
+        <table border="2px" align="center">
+            <tr>
+                <td>Enter First Number:</td>
+                <td><input type="text" name="txtFirst" value="{{a}}"></td>
+            </tr>
+            <tr>
+                <td>Enter Second Number:</td>
+                <td><input type="text" name="txtSecond" value="{{b}}"></td>
+            </tr>
+            <tr>
+                <td>Enter Result Number:</td>
+                <td><input type="text" name="txtResult" value="{{c}}"></td>
+            </tr>
+            <tr>
+                <td><button type="submit">SUM</button></td>
+            </tr>
+        </table>
+    </form>
+</body>
+
+</html>
